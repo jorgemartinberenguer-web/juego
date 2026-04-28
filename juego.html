@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pong 2 Jugadores</title>
+</head>
+<body>
+
+<canvas id="juego" width="600" height="400" style="border:1px solid black;"></canvas>
+
+<script>
+let canvas = document.getElementById("juego");
+let ctx = canvas.getContext("2d");
+
+let x = 300;
+let y = 200;
+let dx = 3;
+let dy = 3;
+
+let paleta1 = 150;
+let paleta2 = 150;
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "w") paleta1 -= 20;
+  if (e.key === "s") paleta1 += 20;
+  if (e.key === "ArrowUp") paleta2 -= 20;
+  if (e.key === "ArrowDown") paleta2 += 20;
+});
+
+function dibujar() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  ctx.beginPath();
+  ctx.arc(x, y, 10, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillRect(10, paleta1, 10, 80);
+  ctx.fillRect(580, paleta2, 10, 80);
+
+  x += dx;
+  y += dy;
+
+  if (y < 0 || y > canvas.height) dy = -dy;
+
+  if (x < 20 && y > paleta1 && y < paleta1 + 80) dx = -dx;
+  if (x > 580 && y > paleta2 && y < paleta2 + 80) dx = -dx;
+
+  if (x < 0 || x > canvas.width) {
+    x = 300;
+    y = 200;
+  }
+}
+
+setInterval(dibujar, 10);
+</script>
+
+</body>
+</html>
